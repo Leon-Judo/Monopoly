@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monopoly Bank (Handy)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Monopoly Bank</h1>
+      <div class="controls">
+        <button id="setupBtn">Einstellungen</button>
+        <button id="resetBtn">Neustart</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="board">
+        <div id="board-grid"></div>
+        <div id="center">
+          <div id="diceArea">
+            <button id="rollBtn">Würfeln</button>
+            <div id="diceValue">—</div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="sidebar">
+        <div id="playersList"></div>
+        <div class="add-player">
+          <input id="playerName" placeholder="Name hinzufügen" maxlength="12" />
+          <select id="playerCountSelect">
+            <option value="2">2 Spieler</option>
+            <option value="3">3 Spieler</option>
+            <option value="4" selected>4 Spieler</option>
+          </select>
+          <button id="addPlayerBtn">Spieler hinzufügen</button>
+        </div>
+
+        <div id="gameSettings" class="card">
+          <h3>Spiel-Einstellungen</h3>
+          <label>Startgeld: <input id="startMoney" type="number" value="1500"></label>
+          <button id="presetRentBtn">Miete voreinstellen</button>
+        </div>
+
+        <div id="info" class="card small">
+          <p>Tippe "Würfeln" wenn du dran bist. Die App verwaltet Positionen (1–32) rund ums 8x8-Brett.</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Setup Modal -->
+    <div id="modal" class="hidden">
+      <div class="modal-inner">
+        <h2>Einstellungen: Miete & Preise</h2>
+        <p>Gib für jedes Feld (1–32) einen Namen & Mietpreis ein. Du kannst auch schnell Presets benutzen.</p>
+        <div id="fieldsConfig"></div>
+        <div class="modal-actions">
+          <button id="saveConfig">Speichern</button>
+          <button id="closeModal">Schließen</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <small>Monopoly Bank — läuft lokal im Browser • Für ein Handy optimiert</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
